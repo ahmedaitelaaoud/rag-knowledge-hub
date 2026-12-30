@@ -1,0 +1,12 @@
+# Local agent skills and workspace tooling
+.agents/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

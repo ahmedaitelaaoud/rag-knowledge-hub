@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Against the Machine — Interactive Learning Hub</title>
+  <meta name="description" content="Zero-build, offline-and-online interactive learning platform for the 42/1337 Pure-Python RAG project.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-only" id="sidebar-toggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#overview" class="brand" data-nav="overview">
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span class="brand-text">RAG Hub</span>
+        </a>
+        <span class="topbar-divider" aria-hidden="true">/</span>
+        <span class="topbar-crumb" id="topbar-crumb">Overview</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Quick views">
+        <button type="button" class="top-btn search-trigger" id="search-open" aria-label="Search lessons and defense cards">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="btn-label">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a href="#labs" class="top-btn" data-nav="labs" id="nav-labs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+          <span class="btn-label">Labs</span>
+        </a>
+        <a href="#defense" class="top-btn" data-nav="defense" id="nav-defense">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6l8-4z"/></svg>
+          <span class="btn-label">Defense Arena</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Curriculum navigation">
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span class="progress-title">Mastery Progress</span>
+          <span class="progress-count" id="progress-count">0 / 9</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+        <p class="progress-sub" id="progress-sub">Phase 1 active lessons (M0–M1)</p>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebar-nav"></div>
+
+      <div class="sidebar-footer">
+        <div class="sync-actions">
+          <button type="button" class="btn-ghost" id="btn-export">Export JSON</button>
+          <label class="btn-ghost file-label" for="input-import">Import JSON</label>
+          <input type="file" id="input-import" accept="application/json,.json" hidden>
+        </div>
+        <div class="sidebar-meta">Zero-build · Offline ready · 42/1337</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="main-content" tabindex="-1"></main>
+  </div>
+
+  <!-- Ctrl+K Search Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search lessons, Darija notes, APIs, src/*.py, or defense cards..." aria-label="Search curriculum" autocomplete="off">
+        <button type="button" class="btn-esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <h2 id="search-modal-title" class="sr-only">Search curriculum</h2>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <!-- Ordered Classic Scripts (Zero CORS on file://) -->
+  <script src="data/module_0.js"></script>
+  <script src="data/module_1.js"></script>
+  <script src="data/module_2.js"></script>
+  <script src="data/module_3.js"></script>
+  <script src="data/module_4.js"></script>
+  <script src="data/module_5.js"></script>
+  <script src="data/module_6.js"></script>
+  <script src="data/defense_cards.js"></script>
+  <script src="playgrounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
